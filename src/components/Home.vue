@@ -15,8 +15,7 @@
     </ul>
 
     <div class="relative mx-auto max-w-2xl text-center">
-      <p class="enter text-[17px] font-medium text-teal-ink" style="--i: 0">Tech Lead at Cluster Reply</p>
-      <h1 class="enter mt-4 text-6xl font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-7xl md:text-[5.5rem]" style="--i: 1">
+      <h1 class="enter text-6xl font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-7xl md:text-[5.5rem]" style="--i: 1">
         Flavio Pocari
       </h1>
       <p class="enter mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted md:text-xl" style="--i: 2">
