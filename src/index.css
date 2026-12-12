@@ -1,106 +1,79 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
 
-
-:root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-} 
-
-/*
-.font{
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-
-}*/
-
-/* 
-:root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Colors from the original site: slate #33485e and teal #0faab0 */
+  --color-ink: #1d2733;
+  --color-muted: #6b7480;
+  --color-line: #e6e9ed;
+  --color-slate: #33485e;
+  --color-slate-hover: #263748;
+  --color-teal: #0faab0;
+  --color-teal-ink: #0a7d82; /* teal dark enough for text on white */
+  --color-teal-soft: #e5f6f6;
+  --color-slate-soft: #edf1f5;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-.card {
-  padding: 2em;
-}
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
   }
-  a:hover {
-    color: #747bff;
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
   }
-  button {
-    background-color: #f9f9f9;
+
+  ::selection {
+    @apply bg-teal-soft text-ink;
   }
-} */
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-4 outline-ink;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-5 py-3 font-semibold transition hover:border-ink active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply border-slate bg-slate text-white hover:border-slate-hover hover:bg-slate-hover;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-[0_2px_16px_rgba(29,39,51,0.05)];
+  }
+}
+
+/* Entry + scroll reveal, CSS only. Browsers without scroll timelines just show the content. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .enter {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
